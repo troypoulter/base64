@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { Check, Copy } from "lucide-react"
-import { type ChangeEvent, useState } from "react"
+import { type ChangeEvent, type ClipboardEvent, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
+import { captureEvent } from "@/lib/analytics"
+import { isUrlSafeBase64, lengthBucket } from "@/lib/analytics-meta"
 import {
   decodeBase64,
   encodeBase64,
@@ -57,6 +59,7 @@ function IndexPage() {
     setDecodedText("")
     setEncodedText("")
     setDecodeWarning(null)
+    captureEvent("input_cleared")
   }
 
   const handleShowExample = () => {
@@ -64,6 +67,27 @@ function IndexPage() {
     setDecodedText(exampleValue)
     setEncodedText(encodeBase64(exampleValue))
     setDecodeWarning(null)
+    captureEvent("example_loaded")
+  }
+
+  const handleDecodedPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
+    const pastedLength = event.clipboardData.getData("text").length
+    if (pastedLength === 0) return
+    captureEvent("base64_encoded", {
+      source: "paste",
+      input_length_bucket: lengthBucket(pastedLength),
+    })
+  }
+
+  const handleEncodedPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
+    const pasted = event.clipboardData.getData("text")
+    const pastedLength = pasted.length
+    if (pastedLength === 0) return
+    captureEvent("base64_decoded", {
+      source: "paste",
+      input_length_bucket: lengthBucket(pastedLength),
+      is_url_safe: isUrlSafeBase64(pasted),
+    })
   }
 
   const copyText = async (field: "decoded" | "encoded", value: string) => {
@@ -71,6 +95,13 @@ function IndexPage() {
     await navigator.clipboard.writeText(value)
     setCopiedField(field)
     window.setTimeout(() => setCopiedField(null), 2000)
+    captureEvent("output_copied", {
+      field,
+      output_length_bucket: lengthBucket(value.length),
+      ...(field === "encoded"
+        ? { is_url_safe: isUrlSafeBase64(value) }
+        : {}),
+    })
   }
 
   return (
@@ -109,6 +140,7 @@ function IndexPage() {
             id="decoded-data"
             value={decodedText}
             onChange={handleDecodedChange}
+            onPaste={handleDecodedPaste}
           />
         </div>
         <div className="grid w-full gap-1.5">
@@ -135,6 +167,7 @@ function IndexPage() {
             id="encoded-data"
             value={encodedText}
             onChange={handleEncodedChange}
+            onPaste={handleEncodedPaste}
           />
           {decodeWarning ? (
             <p className="text-sm text-amber-600 dark:text-amber-400" role="status">
