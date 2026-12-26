@@ -10,6 +10,7 @@ import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { fontSans } from "@/lib/fonts"
 import { PlausibleScript } from "@/components/plausible-script"
+import { PostHogProvider } from "@/components/posthog-provider"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
@@ -74,6 +75,7 @@ function RootLayout() {
             <SiteFooter />
           </div>
           <Analytics />
+          <PostHogProvider />
           {import.meta.env.DEV ? <TailwindIndicator /> : null}
         </ThemeProvider>
         <Scripts />
