@@ -1,11 +1,8 @@
-"use client"
-
 import * as React from "react"
-import Link, { LinkProps } from "next/link"
-import { useRouter } from "next/navigation"
+import { Link } from "@tanstack/react-router"
 import { SidebarOpen } from "lucide-react"
 
-import { NavItem } from "@/types/nav"
+import type { NavItem } from "@/types/nav"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -33,7 +30,7 @@ export function MobileNav({ items }: MobileNavProps) {
       </SheetTrigger>
       <SheetContent side="left" className="pr-0">
         <MobileLink
-          href="/"
+          to="/"
           className="flex items-center"
           onOpenChange={setOpen}
         >
@@ -47,7 +44,7 @@ export function MobileNav({ items }: MobileNavProps) {
                 item.href && (
                   <MobileLink
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     onOpenChange={setOpen}
                   >
                     {item.title}
@@ -61,29 +58,24 @@ export function MobileNav({ items }: MobileNavProps) {
   )
 }
 
-interface MobileLinkProps extends LinkProps {
+interface MobileLinkProps {
+  to: string
   onOpenChange?: (open: boolean) => void
   children: React.ReactNode
   className?: string
 }
 
 function MobileLink({
-  href,
+  to,
   onOpenChange,
   className,
   children,
-  ...props
 }: MobileLinkProps) {
-  const router = useRouter()
   return (
     <Link
-      href={href}
-      onClick={() => {
-        router.push(href.toString())
-        onOpenChange?.(false)
-      }}
+      to={to}
+      onClick={() => onOpenChange?.(false)}
       className={cn(className)}
-      {...props}
     >
       {children}
     </Link>

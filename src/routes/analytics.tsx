@@ -1,12 +1,22 @@
-"use client"
-
+import { createFileRoute } from "@tanstack/react-router"
 import { useTheme } from "next-themes"
-import Iframe from "react-iframe"
 
 import { Card } from "@/components/ui/card"
 
-export default function AnalyticsPage() {
+export const Route = createFileRoute("/analytics")({
+  component: AnalyticsPage,
+  head: () => ({
+    meta: [
+      { title: "Analytics — Base64" },
+      { name: "description", content: "You see what I see." },
+    ],
+  }),
+})
+
+function AnalyticsPage() {
   const { theme } = useTheme()
+  const embedTheme = theme ?? "system"
+
   return (
     <section className="container grid items-center gap-6 py-2 md:pt-10">
       <div className="flex flex-col items-start gap-2">
@@ -27,16 +37,14 @@ export default function AnalyticsPage() {
         </p>
       </div>
       <Card className="container mb-6 grid items-center shadow-md">
-        <Iframe
-          url={`https://plausible.io/share/base64.troypoulter.com?auth=LrZAywaBGFVksCIk0lvVL&period=30d&embed=true&theme=${theme}&background=transparent`}
+        <iframe
+          title="Plausible analytics"
+          src={`https://plausible.io/share/base64.troypoulter.com?auth=LrZAywaBGFVksCIk0lvVL&period=30d&embed=true&theme=${embedTheme}&background=transparent`}
           width="100%"
-          height="1730px"
-          id="plausible-embed"
-          display="block"
-          position="relative"
-          frameBorder={0}
+          height="1730"
+          className="border-0"
           loading="lazy"
-          styles={{ colorScheme: "normal" }}
+          style={{ colorScheme: "normal" }}
         />
       </Card>
     </section>

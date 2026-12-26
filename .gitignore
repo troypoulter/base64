@@ -8,10 +8,13 @@ node_modules
 # testing
 coverage
 
-# next.js
+# next.js / vite
 .next/
+.output/
+.vercel/
 out/
 build
+dist
 
 # misc
 .DS_Store
