@@ -20,7 +20,7 @@ function AnalyticsPage() {
   return (
     <section className="container grid items-center gap-6 py-2 md:pt-10">
       <div className="flex flex-col items-start gap-2">
-        <h1 className="text-3xl font-extrabold leading-tight tracking-tighter sm:text-3xl md:text-5xl lg:text-6xl">
+        <h1 className="text-3xl leading-tight font-extrabold tracking-tighter sm:text-3xl md:text-5xl lg:text-6xl">
           You see what I see.
         </h1>
         <p className="text-lg text-muted-foreground sm:text-xl">
