@@ -51,7 +51,7 @@
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-tailwindcss": "^3.18.0",
+    "eslint-plugin-tailwindcss": "^4.4.0",
     "globals": "^17.15.1",
     "postcss": "^8.5.4",
     "prettier": "^3.5.3",
