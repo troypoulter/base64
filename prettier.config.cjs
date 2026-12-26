@@ -7,7 +7,7 @@ module.exports = {
   trailingComma: "es5",
   importOrder: [
     "^(react/(.*)$)|^(react$)",
-    "^(next/(.*)$)|^(next$)",
+    "^@tanstack/(.*)$",
     "<THIRD_PARTY_MODULES>",
     "",
     "^types$",

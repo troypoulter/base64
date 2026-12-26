@@ -20,6 +20,26 @@ Start using it today: <a href="https://base64.troypoulter.com/" target="_blank">
 <img src="public/og.png" alt="Screenshot of the Base64 website" width="800">
 </p>
 
+## Stack
+
+- [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router)
+- [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- Deployed on [Vercel](https://vercel.com/) (Nitro + `tanstack-start` framework preset)
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
 ## Why build this?
 
 I found the current online tools to encode and decode Base64 text either didn't update as you typed, required page refreshes or even send a request to an API to process it. I thought there should be a simpler way that adhered to three main requirements:

@@ -1,6 +1,7 @@
+import type { HTMLAttributes } from "react"
 import { Code, Moon, SunMedium } from "lucide-react"
 
-type IconProps = React.HTMLAttributes<SVGElement>
+type IconProps = HTMLAttributes<SVGElement>
 
 export const Icons = {
   sun: SunMedium,
@@ -16,6 +17,7 @@ export const Icons = {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      {...props}
     >
       <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path>
     </svg>
