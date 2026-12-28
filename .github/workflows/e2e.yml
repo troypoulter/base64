@@ -1,4 +1,4 @@
-name: E2E
+name: CI
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  e2e:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,11 +27,17 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Format check
+        run: npm run format:check
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Unit tests
+        run: npm run test
 
       - name: Build
         run: npm run build

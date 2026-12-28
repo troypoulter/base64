@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router"
-import { useTheme } from "next-themes"
+import { createFileRoute } from "@tanstack/react-router";
+import { useTheme } from "next-themes";
 
-import { Card } from "@/components/ui/card"
+import { Card } from "@/components/ui/card";
 
 export const Route = createFileRoute("/analytics")({
   component: AnalyticsPage,
@@ -11,11 +11,11 @@ export const Route = createFileRoute("/analytics")({
       { name: "description", content: "You see what I see." },
     ],
   }),
-})
+});
 
 function AnalyticsPage() {
-  const { theme } = useTheme()
-  const embedTheme = theme ?? "system"
+  const { theme } = useTheme();
+  const embedTheme = theme ?? "system";
 
   return (
     <section className="container grid items-center gap-6 py-2 md:pt-10">
@@ -48,5 +48,5 @@ function AnalyticsPage() {
         />
       </Card>
     </section>
-  )
+  );
 }

@@ -1,7 +1,7 @@
-import type { HTMLAttributes } from "react"
-import { Code, Moon, SunMedium } from "lucide-react"
+import type { HTMLAttributes } from "react";
+import { Code, Moon, SunMedium } from "lucide-react";
 
-type IconProps = HTMLAttributes<SVGElement>
+type IconProps = HTMLAttributes<SVGElement>;
 
 export const Icons = {
   sun: SunMedium,
@@ -31,4 +31,4 @@ export const Icons = {
       ></path>
     </svg>
   ),
-}
+};

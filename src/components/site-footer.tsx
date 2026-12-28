@@ -1,5 +1,5 @@
-import { siteConfig } from "@/config/site"
-import { Icons } from "@/components/icons"
+import { siteConfig } from "@/config/site";
+import { Icons } from "@/components/icons";
 
 export function SiteFooter() {
   return (
@@ -31,5 +31,5 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

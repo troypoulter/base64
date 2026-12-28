@@ -1,4 +1,4 @@
-export type SiteConfig = typeof siteConfig
+export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
   name: "Base64",
@@ -20,4 +20,4 @@ export const siteConfig = {
     website: "https://www.troypoulter.com/",
     github: "https://github.com/troypoulter/base64",
   },
-}
+};
