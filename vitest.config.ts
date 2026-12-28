@@ -1,15 +1,17 @@
-import path from "node:path"
-import { defineConfig } from "vitest/config"
+import { playwright } from "@vitest/browser-playwright"
+import { mergeConfig } from "vitest/config"
 
-export default defineConfig({
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
+import viteConfig from "./vite.config.ts"
+
+export default mergeConfig(viteConfig, {
   test: {
     globals: true,
-    environment: "node",
     exclude: ["**/node_modules/**", "**/e2e/**"],
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      instances: [{ browser: "chromium" }],
+      headless: true,
+    },
   },
 })
