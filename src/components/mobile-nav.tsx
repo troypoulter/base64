@@ -1,21 +1,21 @@
-import * as React from "react"
-import { Link } from "@tanstack/react-router"
-import { SidebarOpen } from "lucide-react"
+import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import { SidebarOpen } from "lucide-react";
 
-import type { NavItem } from "@/types/nav"
-import { siteConfig } from "@/config/site"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Icons } from "@/components/icons"
+import type { NavItem } from "@/types/nav";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Icons } from "@/components/icons";
 
 interface MobileNavProps {
-  items?: NavItem[]
+  items?: NavItem[];
 }
 
 export function MobileNav({ items }: MobileNavProps) {
-  const [open, setOpen] = React.useState(false)
+  const [open, setOpen] = React.useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -29,11 +29,7 @@ export function MobileNav({ items }: MobileNavProps) {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="pr-0">
-        <MobileLink
-          to="/"
-          className="flex items-center"
-          onOpenChange={setOpen}
-        >
+        <MobileLink to="/" className="flex items-center" onOpenChange={setOpen}>
           <Icons.logo className="mr-2 size-4" />
           <span className="font-bold">{siteConfig.name}</span>
         </MobileLink>
@@ -42,42 +38,29 @@ export function MobileNav({ items }: MobileNavProps) {
             {items?.map(
               (item) =>
                 item.href && (
-                  <MobileLink
-                    key={item.href}
-                    to={item.href}
-                    onOpenChange={setOpen}
-                  >
+                  <MobileLink key={item.href} to={item.href} onOpenChange={setOpen}>
                     {item.title}
                   </MobileLink>
-                )
+                ),
             )}
           </div>
         </ScrollArea>
       </SheetContent>
     </Sheet>
-  )
+  );
 }
 
 interface MobileLinkProps {
-  to: string
-  onOpenChange?: (open: boolean) => void
-  children: React.ReactNode
-  className?: string
+  to: string;
+  onOpenChange?: (open: boolean) => void;
+  children: React.ReactNode;
+  className?: string;
 }
 
-function MobileLink({
-  to,
-  onOpenChange,
-  className,
-  children,
-}: MobileLinkProps) {
+function MobileLink({ to, onOpenChange, className, children }: MobileLinkProps) {
   return (
-    <Link
-      to={to}
-      onClick={() => onOpenChange?.(false)}
-      className={cn(className)}
-    >
+    <Link to={to} onClick={() => onOpenChange?.(false)} className={cn(className)}>
       {children}
     </Link>
-  )
+  );
 }

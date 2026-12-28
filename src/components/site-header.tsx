@@ -1,10 +1,10 @@
-import { siteConfig } from "@/config/site"
-import { buttonVariants } from "@/components/ui/button"
-import { Icons } from "@/components/icons"
-import { MainNav } from "@/components/main-nav"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { siteConfig } from "@/config/site";
+import { buttonVariants } from "@/components/ui/button";
+import { Icons } from "@/components/icons";
+import { MainNav } from "@/components/main-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 
-import { MobileNav } from "./mobile-nav"
+import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
   return (
@@ -43,5 +43,5 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-  )
+  );
 }

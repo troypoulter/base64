@@ -1,8 +1,7 @@
-const PLAUSIBLE_PRODUCTION =
-  typeof import.meta !== "undefined" && import.meta.env.PROD
+const PLAUSIBLE_PRODUCTION = typeof import.meta !== "undefined" && import.meta.env.PROD;
 
 export function PlausibleScript() {
-  if (!PLAUSIBLE_PRODUCTION) return null
+  if (!PLAUSIBLE_PRODUCTION) return null;
 
   return (
     <>
@@ -20,5 +19,5 @@ export function PlausibleScript() {
         src="https://plausible.io/js/script.outbound-links.js"
       />
     </>
-  )
+  );
 }

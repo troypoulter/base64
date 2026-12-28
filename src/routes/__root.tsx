@@ -1,22 +1,17 @@
-import { Analytics } from "@vercel/analytics/react"
-import {
-  HeadContent,
-  Scripts,
-  createRootRoute,
-  Outlet,
-} from "@tanstack/react-router"
+import { Analytics } from "@vercel/analytics/react";
+import { HeadContent, Scripts, createRootRoute, Outlet } from "@tanstack/react-router";
 
-import { siteConfig } from "@/config/site"
-import { cn } from "@/lib/utils"
-import { fontSans } from "@/lib/fonts"
-import { PlausibleScript } from "@/components/plausible-script"
-import { PostHogProvider } from "@/components/posthog-provider"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
-import { TailwindIndicator } from "@/components/tailwind-indicator"
-import { ThemeProvider } from "@/components/theme-provider"
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+import { fontSans } from "@/lib/fonts";
+import { PlausibleScript } from "@/components/plausible-script";
+import { PostHogProvider } from "@/components/posthog-provider";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { TailwindIndicator } from "@/components/tailwind-indicator";
+import { ThemeProvider } from "@/components/theme-provider";
 
-import appCss from "@/styles/globals.css?url"
+import appCss from "@/styles/globals.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -50,7 +45,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootLayout,
-})
+});
 
 function RootLayout() {
   return (
@@ -60,10 +55,7 @@ function RootLayout() {
         <HeadContent />
       </head>
       <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
-        )}
+        className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}
         style={{ fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif" }}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -81,5 +73,5 @@ function RootLayout() {
         <Scripts />
       </body>
     </html>
-  )
+  );
 }

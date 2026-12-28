@@ -1,19 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router"
-import { Check, Copy } from "lucide-react"
-import { type ChangeEvent, type ClipboardEvent, useState } from "react"
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, Copy } from "lucide-react";
+import { type ChangeEvent, type ClipboardEvent, useState } from "react";
 
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
-import { Textarea } from "@/components/ui/textarea"
-import { captureEvent } from "@/lib/analytics"
-import { isUrlSafeBase64, lengthBucket } from "@/lib/analytics-meta"
-import {
-  decodeBase64,
-  encodeBase64,
-  isLikelyInvalidBase64Input,
-} from "@/lib/base64"
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { captureEvent } from "@/lib/analytics";
+import { isUrlSafeBase64, lengthBucket } from "@/lib/analytics-meta";
+import { decodeBase64, encodeBase64, isLikelyInvalidBase64Input } from "@/lib/base64";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -27,82 +23,78 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-})
+});
 
 function IndexPage() {
-  const [encodedText, setEncodedText] = useState("")
-  const [decodedText, setDecodedText] = useState("")
-  const [decodeWarning, setDecodeWarning] = useState<string | null>(null)
-  const [copiedField, setCopiedField] = useState<"decoded" | "encoded" | null>(
-    null
-  )
+  const [encodedText, setEncodedText] = useState("");
+  const [decodedText, setDecodedText] = useState("");
+  const [decodeWarning, setDecodeWarning] = useState<string | null>(null);
+  const [copiedField, setCopiedField] = useState<"decoded" | "encoded" | null>(null);
 
   const handleEncodedChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
-    const encodedValue = event.target.value
-    setEncodedText(encodedValue)
+    const encodedValue = event.target.value;
+    setEncodedText(encodedValue);
     setDecodeWarning(
       isLikelyInvalidBase64Input(encodedValue)
         ? "This may not be valid Base64. Decoded output can look like garbage."
-        : null
-    )
-    setDecodedText(decodeBase64(encodedValue))
-  }
+        : null,
+    );
+    setDecodedText(decodeBase64(encodedValue));
+  };
 
   const handleDecodedChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
-    const decodedValue = event.target.value
-    setDecodedText(decodedValue)
-    setEncodedText(encodeBase64(decodedValue))
-    setDecodeWarning(null)
-  }
+    const decodedValue = event.target.value;
+    setDecodedText(decodedValue);
+    setEncodedText(encodeBase64(decodedValue));
+    setDecodeWarning(null);
+  };
 
   const handleResetDataClick = () => {
-    setDecodedText("")
-    setEncodedText("")
-    setDecodeWarning(null)
-    captureEvent("input_cleared")
-  }
+    setDecodedText("");
+    setEncodedText("");
+    setDecodeWarning(null);
+    captureEvent("input_cleared");
+  };
 
   const handleShowExample = () => {
-    const exampleValue = "Hello, World!"
-    setDecodedText(exampleValue)
-    setEncodedText(encodeBase64(exampleValue))
-    setDecodeWarning(null)
-    captureEvent("example_loaded")
-  }
+    const exampleValue = "Hello, World!";
+    setDecodedText(exampleValue);
+    setEncodedText(encodeBase64(exampleValue));
+    setDecodeWarning(null);
+    captureEvent("example_loaded");
+  };
 
   const handleDecodedPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
-    const pastedLength = event.clipboardData.getData("text").length
-    if (pastedLength === 0) return
+    const pastedLength = event.clipboardData.getData("text").length;
+    if (pastedLength === 0) return;
     captureEvent("base64_encoded", {
       source: "paste",
       input_length_bucket: lengthBucket(pastedLength),
-    })
-  }
+    });
+  };
 
   const handleEncodedPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
-    const pasted = event.clipboardData.getData("text")
-    const pastedLength = pasted.length
-    if (pastedLength === 0) return
+    const pasted = event.clipboardData.getData("text");
+    const pastedLength = pasted.length;
+    if (pastedLength === 0) return;
     captureEvent("base64_decoded", {
       source: "paste",
       input_length_bucket: lengthBucket(pastedLength),
       is_url_safe: isUrlSafeBase64(pasted),
-    })
-  }
+    });
+  };
 
   const copyText = async (field: "decoded" | "encoded", value: string) => {
-    if (!value) return
-    await navigator.clipboard.writeText(value)
-    setCopiedField(field)
-    window.setTimeout(() => setCopiedField(null), 2000)
+    if (!value) return;
+    await navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    window.setTimeout(() => setCopiedField(null), 2000);
     captureEvent("output_copied", {
       field,
       output_length_bucket: lengthBucket(value.length),
-      ...(field === "encoded"
-        ? { is_url_safe: isUrlSafeBase64(value) }
-        : {}),
-    })
-  }
+      ...(field === "encoded" ? { is_url_safe: isUrlSafeBase64(value) } : {}),
+    });
+  };
 
   return (
     <section className="container grid items-center gap-6 py-6 md:pt-10">
@@ -111,8 +103,8 @@ function IndexPage() {
           Effortlessly encode and decode Base64 data.
         </h1>
         <p className="text-lg text-muted-foreground sm:text-xl">
-          Securely encode and decode Base64 instantly within your browser,
-          ensuring your data stays private and never leaves your device.
+          Securely encode and decode Base64 instantly within your browser, ensuring your data stays
+          private and never leaves your device.
         </p>
       </div>
       <Card className="container grid items-center gap-6 p-6 shadow-md">
@@ -185,5 +177,5 @@ function IndexPage() {
         </p>
       </Card>
     </section>
-  )
+  );
 }

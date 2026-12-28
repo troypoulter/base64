@@ -1,7 +1,7 @@
-import { playwright } from "@vitest/browser-playwright"
-import { mergeConfig } from "vitest/config"
+import { playwright } from "@vitest/browser-playwright";
+import { mergeConfig } from "vitest/config";
 
-import viteConfig from "./vite.config.ts"
+import viteConfig from "./vite.config.ts";
 
 export default mergeConfig(viteConfig, {
   test: {
@@ -14,4 +14,4 @@ export default mergeConfig(viteConfig, {
       headless: true,
     },
   },
-})
+});

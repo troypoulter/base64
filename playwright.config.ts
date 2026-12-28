@@ -1,8 +1,8 @@
-import { defineConfig, devices } from "@playwright/test"
+import { defineConfig, devices } from "@playwright/test";
 
-const previewHost = "127.0.0.1"
-const previewPort = 4173
-const baseURL = `http://${previewHost}:${previewPort}`
+const previewHost = "127.0.0.1";
+const previewPort = 4173;
+const baseURL = `http://${previewHost}:${previewPort}`;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -28,4 +28,4 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
-})
+});
